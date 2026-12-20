@@ -13,8 +13,7 @@
       --accent-soft: rgba(34, 181, 115, 0.16);
       --text: #f1f7f5;
       --muted: #a6bdb5;
-      --border: rgba(255, 255, 255, 0.1);
-      --danger: #e05252;
+      --border: rgba(255, 255, 255, 0.12);
     }
     * { box-sizing: border-box; }
     body {
@@ -29,23 +28,20 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 22, 19, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(11, 22, 19, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .brand { display: flex; flex-direction: column; }
     .brand strong { font-size: 1.05rem; }
     .brand small { color: var(--muted); font-size: 0.78rem; }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     button, select, input, textarea {
       font: inherit;
       color: var(--text);
@@ -54,7 +50,7 @@
       border-radius: 10px;
       padding: 8px 12px;
     }
-    button { cursor: pointer; transition: 0.15s ease; }
+    button { cursor: pointer; }
     button:hover { border-color: var(--accent); }
     button.primary { background: var(--accent); color: #062115; font-weight: 700; border: none; }
     button.active { background: var(--accent-soft); border-color: var(--accent); color: #8af0be; }
@@ -83,11 +79,10 @@
     .prayer-box .time { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
     .alert {
       display: none;
-      background: rgba(34, 181, 115, 0.16);
+      background: var(--accent-soft);
       border: 1px solid var(--accent);
       border-radius: 12px;
       padding: 10px 14px;
-      margin-bottom: 12px;
       cursor: pointer;
     }
     .muted { color: var(--muted); font-size: 0.9rem; }
@@ -95,7 +90,7 @@
     .qibla-num { font-size: 1.6rem; font-weight: 800; color: #7ef0b9; }
     .quran-frame {
       width: 100%;
-      min-height: 460px;
+      min-height: 440px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: #0d1a16;
@@ -105,14 +100,12 @@
       text-align: center;
     }
     .quran-frame img { max-width: 100%; max-height: 75vh; border-radius: 8px; }
-    .admin-panel { display: none; gap: 12px; }
-    .admin-panel.open { display: grid; }
     .footer-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(9, 18, 15, 0.95);
+      background: rgba(9, 18, 15, 0.96);
       border-top: 1px solid var(--border);
       padding: 10px 16px;
       text-align: center;
@@ -120,7 +113,8 @@
       color: var(--muted);
     }
     .hidden { display: none !important; }
-    textarea { width: 100%; min-height: 120px; direction: ltr; text-align: left; }
+    textarea { width: 100%; min-height: 130px; direction: ltr; text-align: left; }
+    a { color: #8af0be; }
   </style>
 </head>
 <body>
@@ -130,9 +124,9 @@
       <small id="locationLabel">دار الشيوخ، الجلفة (17) — الجزائر</small>
     </div>
     <div class="tabs">
-      <button class="active" data-view="prayers">المواقيت</button>
-      <button data-view="quran">المصحف</button>
-      <button data-view="admin">الإدارة</button>
+      <button type="button" class="active" data-view="prayers">المواقيت</button>
+      <button type="button" data-view="quran">المصحف</button>
+      <button type="button" data-view="admin">الإدارة</button>
     </div>
   </header>
 
@@ -146,18 +140,18 @@
           <div class="muted" id="dateLabel">جاري التحميل...</div>
         </div>
         <div class="row">
-          <button id="homeBtn">دار الشيوخ</button>
-          <button id="gpsBtn">موقعي الحالي</button>
+          <button type="button" id="homeBtn">دار الشيوخ</button>
+          <button type="button" id="gpsBtn">موقعي الحالي</button>
         </div>
       </div>
 
       <div class="grid-2" style="margin-top: 12px;">
         <div>
-          <label class="muted">الولاية</label>
+          <label class="muted" for="wilaya">الولاية</label>
           <select id="wilaya" style="width: 100%; margin-top: 4px;"></select>
         </div>
         <div>
-          <label class="muted">البلدية / المكان</label>
+          <label class="muted" for="commune">البلدية / المكان</label>
           <input id="commune" type="text" style="width: 100%; margin-top: 4px;" />
         </div>
       </div>
@@ -170,7 +164,7 @@
             <div class="muted">اتجاه القبلة من الموقع المحدد</div>
             <div class="qibla-num" id="qiblaDegree">--°</div>
           </div>
-          <button id="compassBtn">تفعيل البوصلة</button>
+          <button type="button" id="compassBtn">تفعيل البوصلة</button>
         </div>
         <div class="muted" id="qiblaStatus" style="margin-top: 6px;">محسوب فلكيًا نحو الكعبة المشرفة.</div>
       </div>
@@ -180,9 +174,9 @@
       <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
         <h2 style="margin: 0;">المصحف الشريف</h2>
         <div class="row">
-          <button id="prevPage">الصفحة السابقة</button>
+          <button type="button" id="prevPage">الصفحة السابقة</button>
           <span id="pageNum" class="muted">1 / 604</span>
-          <button id="nextPage">الصفحة التالية</button>
+          <button type="button" id="nextPage">الصفحة التالية</button>
         </div>
       </div>
       <div class="quran-frame" id="quranFrame"></div>
@@ -192,11 +186,11 @@
       <h2 style="margin-top: 0;">لوحة الإدارة والنسخ الاحتياطي</h2>
       <div class="grid-2">
         <div>
-          <label class="muted">اسم التطبيق</label>
+          <label class="muted" for="cfgTitle">اسم التطبيق</label>
           <input id="cfgTitle" type="text" style="width: 100%; margin-top: 4px;" />
         </div>
         <div>
-          <label class="muted">نص شريط الحقوق</label>
+          <label class="muted" for="cfgCredit">نص شريط الحقوق</label>
           <input id="cfgCredit" type="text" style="width: 100%; margin-top: 4px;" />
         </div>
       </div>
@@ -205,10 +199,10 @@
       <div class="prayer-grid" id="adjInputs"></div>
 
       <div class="row" style="margin-top: 14px;">
-        <button class="primary" id="saveAdminBtn">حفظ الإعدادات</button>
-        <button id="exportBtn">تصدير JSON (شامل الفروق)</button>
-        <button id="importBtn">استيراد JSON</button>
-        <button id="resetBtn">استعادة الافتراضي</button>
+        <button type="button" class="primary" id="saveAdminBtn">حفظ الإعدادات</button>
+        <button type="button" id="exportBtn">تصدير JSON</button>
+        <button type="button" id="importBtn">استيراد JSON</button>
+        <button type="button" id="resetBtn">استعادة الافتراضي</button>
       </div>
 
       <textarea id="jsonBox" class="hidden" style="margin-top: 10px;" placeholder="الصق JSON هنا ثم اضغط استيراد JSON مرة أخرى"></textarea>
@@ -253,47 +247,60 @@
       prayer_adj: { Fajr: 0, Sunrise: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 }
     };
 
-    let state = loadState();
-    let alertTimer = null;
+    function cloneDefault() {
+      return {
+        title: DEFAULT_STATE.title,
+        credit: DEFAULT_STATE.credit,
+        wilaya: DEFAULT_STATE.wilaya,
+        commune: DEFAULT_STATE.commune,
+        lat: DEFAULT_STATE.lat,
+        lng: DEFAULT_STATE.lng,
+        quranPage: DEFAULT_STATE.quranPage,
+        prayer_adj: Object.assign({}, DEFAULT_STATE.prayer_adj)
+      };
+    }
 
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        return {
-          ...DEFAULT_STATE,
-          ...(raw || {}),
-          prayer_adj: { ...DEFAULT_STATE.prayer_adj, ...((raw && raw.prayer_adj) || {}) }
-        };
-      } catch {
-        return structuredClone(DEFAULT_STATE);
+        const base = cloneDefault();
+        if (!raw || typeof raw !== 'object') return base;
+        return Object.assign(base, raw, {
+          prayer_adj: Object.assign({}, base.prayer_adj, raw.prayer_adj || {})
+        });
+      } catch (e) {
+        return cloneDefault();
       }
     }
+
+    let state = loadState();
+    let alertTimer = null;
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function showAlert(msg, ms = 7000) {
+    function showAlert(msg, ms) {
       const el = document.getElementById('alert');
       el.textContent = msg;
       el.style.display = 'block';
       clearTimeout(alertTimer);
-      alertTimer = setTimeout(() => { el.style.display = 'none'; }, ms);
+      alertTimer = setTimeout(function () { el.style.display = 'none'; }, ms || 6000);
     }
 
     function calcQibla(lat, lng) {
       const kaabaLat = 21.4225 * Math.PI / 180;
       const kaabaLng = 39.8262 * Math.PI / 180;
-      const φ1 = lat * Math.PI / 180;
-      const Δλ = kaabaLng - (lng * Math.PI / 180);
-      const y = Math.sin(Δλ);
-      const x = Math.cos(φ1) * Math.tan(kaabaLat) - Math.sin(φ1) * Math.cos(Δλ);
+      const phi1 = lat * Math.PI / 180;
+      const dLng = kaabaLng - (lng * Math.PI / 180);
+      const y = Math.sin(dLng);
+      const x = Math.cos(phi1) * Math.tan(kaabaLat) - Math.sin(phi1) * Math.cos(dLng);
       return ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
     }
 
     function updateQibla() {
       const deg = calcQibla(state.lat, state.lng);
-      document.getElementById('qiblaDegree').textContent = `${deg.toFixed(1)}°`;
+      document.getElementById('qiblaDegree').textContent = deg.toFixed(1) + '°';
     }
 
     function applyMinutes(hhmm, deltaMin) {
@@ -303,37 +310,40 @@
       total = ((total % 1440) + 1440) % 1440;
       const h = String(Math.floor(total / 60)).padStart(2, '0');
       const m = String(total % 60).padStart(2, '0');
-      return `${h}:${m}`;
+      return h + ':' + m;
     }
 
     function applyBranding() {
       window.ADMIN_CREDIT = state.credit || DEFAULT_STATE.credit;
+      document.title = (state.title || DEFAULT_STATE.title) + ' — مواقيت الصلاة والمصحف';
       document.getElementById('siteTitle').textContent = state.title || DEFAULT_STATE.title;
       document.getElementById('creditText').textContent = window.ADMIN_CREDIT;
-      const w = WILAYAS.find(x => x.code === state.wilaya) || WILAYAS[1];
-      document.getElementById('locationLabel').textContent = `${state.commune}، ${w.name} (${w.code}) — الجزائر`;
+      const w = WILAYAS.find(function (x) { return x.code === state.wilaya; }) || WILAYAS[1];
+      document.getElementById('locationLabel').textContent =
+        state.commune + '، ' + w.name + ' (' + w.code + ') — الجزائر';
     }
 
     async function fetchTimings() {
       const grid = document.getElementById('prayerGrid');
       try {
-        const url = `https://api.aladhan.com/v1/timings?latitude=${state.lat}&longitude=${state.lng}&method=19`;
+        const url = 'https://api.aladhan.com/v1/timings?latitude=' +
+          encodeURIComponent(state.lat) + '&longitude=' + encodeURIComponent(state.lng) + '&method=19';
         const res = await fetch(url);
         const data = await res.json();
-        const timings = data?.data?.timings;
+        const timings = data && data.data && data.data.timings;
         if (!timings) throw new Error('no timings');
 
         document.getElementById('dateLabel').textContent =
-          `${data.data.date.hijri.date} هـ — ${data.data.date.readable}`;
+          data.data.date.hijri.date + ' هـ — ' + data.data.date.readable;
 
-        grid.innerHTML = PRAYERS.map(p => `
-          <div class="prayer-box">
-            <div class="name">${p.label}</div>
-            <div class="time">${applyMinutes(timings[p.key], state.prayer_adj[p.key])}</div>
-          </div>
-        `).join('');
-      } catch {
-        grid.innerHTML = `<div class="muted">تعذر جلب المواقيت الآن. تأكد من الاتصال بالإنترنت.</div>`;
+        grid.innerHTML = PRAYERS.map(function (p) {
+          return '<div class="prayer-box">' +
+            '<div class="name">' + p.label + '</div>' +
+            '<div class="time">' + applyMinutes(timings[p.key], state.prayer_adj[p.key]) + '</div>' +
+          '</div>';
+        }).join('');
+      } catch (e) {
+        grid.innerHTML = '<div class="muted">تعذر جلب المواقيت الآن. تأكد من الاتصال بالإنترنت.</div>';
       }
       updateQibla();
     }
@@ -341,63 +351,64 @@
     function renderQuran() {
       const page = Math.min(604, Math.max(1, Number(state.quranPage) || 1));
       state.quranPage = page;
-      document.getElementById('pageNum').textContent = `${page} / 604`;
+      document.getElementById('pageNum').textContent = page + ' / 604';
       const padded = String(page).padStart(3, '0');
-      const primaryUrl = `https://quranenc.com/assets/quran/pages/quran_ar/${page}.jpg`;
-      const fallbackUrl = `https://everyayah.com/data/images_png/page${padded}.png`;
+      const primaryUrl = 'https://quranenc.com/assets/quran/pages/quran_ar/' + page + '.jpg';
+      const fallbackUrl = 'https://everyayah.com/data/images_png/page' + padded + '.png';
       const frame = document.getElementById('quranFrame');
 
-      frame.innerHTML = `<img id="quranImg" src="${primaryUrl}" alt="صفحة المصحف ${page}" />`;
+      frame.innerHTML = '<img id="quranImg" src="' + primaryUrl + '" alt="صفحة المصحف ' + page + '" />';
       const img = document.getElementById('quranImg');
       let triedFallback = false;
-      img.onerror = () => {
+      img.onerror = function () {
         if (!triedFallback) {
           triedFallback = true;
           img.src = fallbackUrl;
           return;
         }
-        frame.innerHTML = `
-          <div>
-            <p class="muted">تعذر تحميل صورة الصفحة ${page} بسبب بطء الشبكة.</p>
-            <div class="row" style="justify-content: center;">
-              <button class="primary" onclick="renderQuran()">إعادة المحاولة</button>
-              <a href="https://quran.com/${page}" target="_blank" rel="noopener">فتح في Quran.com</a>
-            </div>
-          </div>
-        `;
+        frame.innerHTML =
+          '<div>' +
+            '<p class="muted">تعذر تحميل صورة الصفحة ' + page + '.</p>' +
+            '<div class="row" style="justify-content:center;">' +
+              '<button type="button" class="primary" onclick="renderQuran()">إعادة المحاولة</button>' +
+              '<a href="https://quran.com/' + page + '" target="_blank" rel="noopener">فتح في Quran.com</a>' +
+            '</div>' +
+          '</div>';
       };
     }
 
     function renderAdminFields() {
       document.getElementById('cfgTitle').value = state.title;
       document.getElementById('cfgCredit').value = state.credit;
-      const box = document.getElementById('adjInputs');
-      box.innerHTML = PRAYERS.map(p => `
-        <div class="prayer-box">
-          <div class="name">${p.label}</div>
-          <input type="number" data-adj="${p.key}" value="${state.prayer_adj[p.key] ?? 0}" style="width: 100%; margin-top: 6px; text-align: center;" />
-        </div>
-      `).join('');
+      document.getElementById('adjInputs').innerHTML = PRAYERS.map(function (p) {
+        const val = state.prayer_adj[p.key] || 0;
+        return '<div class="prayer-box">' +
+          '<div class="name">' + p.label + '</div>' +
+          '<input type="number" data-adj="' + p.key + '" value="' + val + '" style="width:100%;margin-top:6px;text-align:center;" />' +
+        '</div>';
+      }).join('');
     }
 
     function initSelectors() {
       const sel = document.getElementById('wilaya');
-      sel.innerHTML = WILAYAS.map(w => `<option value="${w.code}">${w.code} - ${w.name}</option>`).join('');
+      sel.innerHTML = WILAYAS.map(function (w) {
+        return '<option value="' + w.code + '">' + w.code + ' - ' + w.name + '</option>';
+      }).join('');
       sel.value = state.wilaya;
       document.getElementById('commune').value = state.commune;
 
-      sel.addEventListener('change', () => {
-        const w = WILAYAS.find(x => x.code === sel.value) || WILAYAS[1];
+      sel.onchange = function () {
+        const w = WILAYAS.find(function (x) { return x.code === sel.value; }) || WILAYAS[1];
         state.wilaya = w.code;
         state.lat = w.lat;
         state.lng = w.lng;
         saveState();
         applyBranding();
         fetchTimings();
-      });
+      };
 
-      document.getElementById('commune').addEventListener('change', (e) => {
-        const name = e.target.value.trim() || 'دار الشيوخ';
+      document.getElementById('commune').onchange = function (e) {
+        const name = (e.target.value || '').trim() || 'دار الشيوخ';
         state.commune = name;
         if (COMMUNE_COORDS[name]) {
           state.lat = COMMUNE_COORDS[name].lat;
@@ -406,43 +417,42 @@
         saveState();
         applyBranding();
         fetchTimings();
-      });
+      };
     }
 
-    document.querySelectorAll('header .tabs button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('header .tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('header .tabs button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('header .tabs button').forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
         const view = btn.dataset.view;
-        ['prayers', 'quran', 'admin'].forEach(v => {
-          document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+        ['prayers', 'quran', 'admin'].forEach(function (v) {
+          document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
         });
         if (view === 'quran') renderQuran();
         if (view === 'admin') renderAdminFields();
       });
     });
 
-    document.getElementById('alert').addEventListener('click', (e) => {
+    document.getElementById('alert').addEventListener('click', function (e) {
       e.currentTarget.style.display = 'none';
     });
 
-    document.getElementById('homeBtn').addEventListener('click', () => {
+    document.getElementById('homeBtn').addEventListener('click', function () {
       state.wilaya = '17';
       state.commune = 'دار الشيوخ';
       state.lat = 34.6067;
       state.lng = 3.4897;
-      document.getElementById('wilaya').value = '17';
-      document.getElementById('commune').value = 'دار الشيوخ';
+      initSelectors();
       saveState();
       applyBranding();
       fetchTimings();
       showAlert('تمت العودة إلى إعدادات دار الشيوخ.');
     });
 
-    document.getElementById('gpsBtn').addEventListener('click', () => {
+    document.getElementById('gpsBtn').addEventListener('click', function () {
       if (!navigator.geolocation) return showAlert('المتصفح لا يدعم تحديد الموقع.');
       navigator.geolocation.getCurrentPosition(
-        pos => {
+        function (pos) {
           state.lat = pos.coords.latitude;
           state.lng = pos.coords.longitude;
           state.commune = 'موقعي الحالي';
@@ -452,15 +462,18 @@
           fetchTimings();
           showAlert('تم تحديث المواقيت والقبلة حسب موقعك.');
         },
-        () => showAlert('تعذر الوصول إلى الموقع الحالي.')
+        function () { showAlert('تعذر الوصول إلى الموقع الحالي.'); }
       );
     });
 
-    document.getElementById('compassBtn').addEventListener('click', async () => {
+    document.getElementById('compassBtn').addEventListener('click', async function () {
       const status = document.getElementById('qiblaStatus');
       if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
         const perm = await DeviceOrientationEvent.requestPermission();
-        if (perm !== 'granted') return status.textContent = 'تم رفض إذن البوصلة.';
+        if (perm !== 'granted') {
+          status.textContent = 'تم رفض إذن البوصلة.';
+          return;
+        }
       }
       window.addEventListener('deviceorientationabsolute', handleOrientation, true);
       window.addEventListener('deviceorientation', handleOrientation, true);
@@ -474,16 +487,25 @@
       if (heading === null) return;
       const qibla = calcQibla(state.lat, state.lng);
       const diff = ((qibla - heading + 360) % 360).toFixed(0);
-      document.getElementById('qiblaStatus').textContent = `انحراف القبلة عن اتجاه الهاتف الحالي: ${diff}°`;
+      document.getElementById('qiblaStatus').textContent = 'انحراف القبلة عن اتجاه الهاتف الحالي: ' + diff + '°';
     }
 
-    document.getElementById('prevPage').addEventListener('click', () => { state.quranPage--; saveState(); renderQuran(); });
-    document.getElementById('nextPage').addEventListener('click', () => { state.quranPage++; saveState(); renderQuran(); });
+    document.getElementById('prevPage').addEventListener('click', function () {
+      state.quranPage = Math.max(1, (state.quranPage || 1) - 1);
+      saveState();
+      renderQuran();
+    });
 
-    document.getElementById('saveAdminBtn').addEventListener('click', () => {
-      state.title = document.getElementById('cfgTitle').value.trim() || DEFAULT_STATE.title;
-      state.credit = document.getElementById('cfgCredit').value.trim() || DEFAULT_STATE.credit;
-      document.querySelectorAll('[data-adj]').forEach(inp => {
+    document.getElementById('nextPage').addEventListener('click', function () {
+      state.quranPage = Math.min(604, (state.quranPage || 1) + 1);
+      saveState();
+      renderQuran();
+    });
+
+    document.getElementById('saveAdminBtn').addEventListener('click', function () {
+      state.title = (document.getElementById('cfgTitle').value || '').trim() || DEFAULT_STATE.title;
+      state.credit = (document.getElementById('cfgCredit').value || '').trim() || DEFAULT_STATE.credit;
+      document.querySelectorAll('[data-adj]').forEach(function (inp) {
         state.prayer_adj[inp.dataset.adj] = parseInt(inp.value, 10) || 0;
       });
       saveState();
@@ -492,40 +514,40 @@
       showAlert('تم حفظ الإعدادات وفروق المواقيت.');
     });
 
-    document.getElementById('exportBtn').addEventListener('click', () => {
+    document.getElementById('exportBtn').addEventListener('click', function () {
       const box = document.getElementById('jsonBox');
       box.classList.remove('hidden');
       box.value = JSON.stringify(state, null, 2);
-      showAlert('تم توليد نسخة JSON شاملة لفروق المواقيت.');
+      showAlert('تم توليد نسخة JSON.');
     });
 
-    document.getElementById('importBtn').addEventListener('click', () => {
+    document.getElementById('importBtn').addEventListener('click', function () {
       const box = document.getElementById('jsonBox');
       if (box.classList.contains('hidden')) {
         box.classList.remove('hidden');
         box.value = '';
-        return showAlert('الصق JSON في المربع ثم اضغط استيراد JSON مرة أخرى.');
+        showAlert('الصق JSON في المربع ثم اضغط استيراد JSON مرة أخرى.');
+        return;
       }
       try {
         const parsed = JSON.parse(box.value);
-        state = {
-          ...DEFAULT_STATE,
-          ...parsed,
-          prayer_adj: { ...DEFAULT_STATE.prayer_adj, ...(parsed.prayer_adj || {}) }
-        };
+        const base = cloneDefault();
+        state = Object.assign(base, parsed, {
+          prayer_adj: Object.assign({}, base.prayer_adj, (parsed && parsed.prayer_adj) || {})
+        });
         saveState();
         initSelectors();
         applyBranding();
         renderAdminFields();
         fetchTimings();
         showAlert('تم استيراد الإعدادات بنجاح.');
-      } catch {
+      } catch (e) {
         showAlert('صيغة JSON غير صحيحة.');
       }
     });
 
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      state = structuredClone(DEFAULT_STATE);
+    document.getElementById('resetBtn').addEventListener('click', function () {
+      state = cloneDefault();
       saveState();
       initSelectors();
       applyBranding();
@@ -534,7 +556,7 @@
       showAlert('تمت استعادة الإعدادات الافتراضية.');
     });
 
-    setInterval(() => {
+    setInterval(function () {
       const el = document.getElementById('creditText');
       const expected = window.ADMIN_CREDIT || DEFAULT_STATE.credit;
       if (el && el.textContent !== expected) el.textContent = expected;
